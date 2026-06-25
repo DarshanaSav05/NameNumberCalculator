@@ -1,0 +1,44 @@
+export const CHALDEAN_VALUES: Record<string, number> = {
+  a: 1, b: 2, c: 3, d: 4, e: 5, f: 8,
+  g: 3, h: 5, i: 1, j: 1, k: 2, l: 3,
+  m: 4, n: 5, o: 7, p: 8, q: 1, r: 2,
+  s: 3, t: 4, u: 6, v: 6, w: 6, x: 5,
+  y: 1, z: 7
+};
+
+export const getLetterValue = (letter: string): number => {
+  const lowerLetter = letter.toLowerCase();
+  return CHALDEAN_VALUES[lowerLetter] || 0;
+};
+
+export const calculateNameNumber = (name: string): number => {
+  let total = 0;
+  for (const char of name) {
+    if (/[a-zA-Z]/.test(char)) {
+      total += getLetterValue(char);
+    }
+  }
+  return reduceToSingleDigit(total);
+};
+
+export const reduceToSingleDigit = (num: number): number => {
+  while (num > 9) {
+    let sum = 0;
+    while (num > 0) {
+      sum += num % 10;
+      num = Math.floor(num / 10);
+    }
+    num = sum;
+  }
+  return num;
+};
+
+export const getNameBreakdown = (name: string): { letter: string; value: number }[] => {
+  return name
+    .split('')
+    .filter(char => /[a-zA-Z]/.test(char))
+    .map(letter => ({
+      letter: letter.toUpperCase(),
+      value: getLetterValue(letter)
+    }));
+};
